@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global dark luxury theme */
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  height: 100%;
+  background-color: #0B0C0F; /* brand.surface */
+}
+
+/* Accent glow utility */
+.accent-glow {
+  box-shadow: 0 0 20px rgba(204,85,0,0.35);
+}

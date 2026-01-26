@@ -1,0 +1,16 @@
+# Node
+node_modules/
+.env
+.env.local
+*.log
+
+# Next.js
+.next/
+out/
+
+# Build
+apps/api/dist/
+
+# Misc
+.DS_Store
+.vercel

@@ -1,0 +1,68 @@
+// Prisma schema for RustySpoons
+// Stores users, products, purchases, and role entitlements
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductType {
+  KIT
+  VIP
+  ITEM
+}
+
+model User {
+  id         String   @id @default(cuid())
+  discordId  String   @unique
+  steamId    String?  @unique
+  createdAt  DateTime @default(now())
+  purchases  Purchase[]
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  price     Int      // price in smallest currency unit (e.g., pence)
+  type      ProductType
+  durationDays Int?  // duration in days for VIP/temporary products; null for permanent
+  roleId    String?  // Discord role to grant on purchase
+  active    Boolean  @default(true)
+  rconCommandTemplate String? // Optional: RCON command template for granting entitlements (e.g., kits). Plugin-dependent.
+  createdAt DateTime @default(now())
+  purchases Purchase[]
+}
+
+model Purchase {
+  id         String   @id @default(cuid())
+  userId     String
+  productId  String
+  amount     Int
+  createdAt  DateTime @default(now())
+  expiresAt  DateTime? // null for non-expiring purchases, set for VIP/etc
+  // Stripe metadata (optional):
+  stripeId   String?  @unique
+  status     String   @default("succeeded")
+
+  user    User    @relation(fields: [userId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([userId])
+  @@index([productId])
+  @@index([expiresAt])
+}
+
+// Revenue stats per day; monthlyTotal reflects month-to-date total for convenience
+model RevenueStats {
+  id           String   @id @default(cuid())
+  day          DateTime @unique
+  month        String   // format YYYY-MM
+  dailyTotal   Int      @default(0)
+  monthlyTotal Int      @default(0)
+
+  createdAt DateTime @default(now())
+}
