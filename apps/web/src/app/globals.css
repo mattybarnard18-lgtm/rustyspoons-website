@@ -1,18 +1,78 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Global dark luxury theme */
+/* RUSTYSPOONS REMASTERED - AMBER THEME */
+
 :root {
   color-scheme: dark;
+
+  --background: #101010;
+  --surface: #191919;
+  --surface-light: #222222;
+  --border: #35302a;
+
+  --amber: #d69a45;
+  --amber-light: #f0c477;
+  --bronze: #98612e;
+  --text-primary: #f5f0e8;
+  --text-muted: #a69d90;
 }
 
-html, body {
-  height: 100%;
-  background-color: #0B0C0F; /* brand.surface */
+html,
+body {
+  min-height: 100%;
+  background-color: var(--background);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
 }
 
-/* Accent glow utility */
+body {
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(214, 154, 69, 0.09),
+      transparent 55%
+    );
+  background-attachment: fixed;
+}
+
+/* Selection */
+::selection {
+  background: var(--amber);
+  color: #111111;
+}
+
+/* Amber accent glow */
 .accent-glow {
-  box-shadow: 0 0 20px rgba(204,85,0,0.35);
+  box-shadow: 0 0 20px rgba(214, 154, 69, 0.25);
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #76502b;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--amber);
+}
+
+/* Smooth transitions */
+button,
+a {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
